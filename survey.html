@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анкета — CodeLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+<header class="site-header">
+    <a class="logo" href="../index.html">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Логотип CodeLab"><rect width="40" height="40" rx="8" fill="#4f46e5"/><path d="M15 12 7 20l8 8M25 12l8 8-8 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>CodeLab</span>
+    </a>
+    <nav aria-label="Основна навігація">
+        <ul class="nav-list">
+            <li><a href="../index.html">Головна</a></li>
+            <li><a href="login.html">Увійти</a></li>
+            <li><a href="register.html">Реєстрація</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main">
+    <section class="form-section" aria-labelledby="survey-title">
+        <h1 id="survey-title">Анкета майбутнього студента</h1>
+        <form action="#" method="post">
+
+            <fieldset>
+                <legend>Контактні дані</legend>
+                <p>
+                    <label for="s-login">Логін</label>
+                    <input type="text" id="s-login" name="login" placeholder="Ваш логін" required>
+                </p>
+                <p>
+                    <label for="s-email">Електронна пошта</label>
+                    <input type="email" id="s-email" name="email" placeholder="name@example.com" required>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Про навчання</legend>
+                <p>
+                    <label for="s-course">Оберіть курс</label>
+                    <select id="s-course" name="course">
+                        <option value="html">HTML &amp; CSS</option>
+                        <option value="js">JavaScript</option>
+                        <option value="python" selected>Python</option>
+                        <option value="ux">UI/UX дизайн</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="s-format">Формат навчання</label>
+                    <select id="s-format" name="format">
+                        <option value="online" selected>Онлайн</option>
+                        <option value="offline">Офлайн</option>
+                        <option value="mixed">Змішаний</option>
+                    </select>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Ваш рівень підготовки</legend>
+                <p>
+                    <input type="radio" id="lvl-1" name="level" value="beginner" checked>
+                    <label for="lvl-1">Початківець</label>
+                    <input type="radio" id="lvl-2" name="level" value="middle">
+                    <label for="lvl-2">Середній</label>
+                    <input type="radio" id="lvl-3" name="level" value="advanced">
+                    <label for="lvl-3">Просунутий</label>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Зручний час занять</legend>
+                <p>
+                    <input type="radio" id="t-1" name="time" value="morning">
+                    <label for="t-1">Ранок</label>
+                    <input type="radio" id="t-2" name="time" value="day">
+                    <label for="t-2">День</label>
+                    <input type="radio" id="t-3" name="time" value="evening" checked>
+                    <label for="t-3">Вечір</label>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Що вас цікавить?</legend>
+                <p>
+                    <input type="checkbox" id="i-1" name="interest" value="mentor">
+                    <label for="i-1">Підтримка ментора</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="i-2" name="interest" value="projects">
+                    <label for="i-2">Реальні проєкти</label>
+                </p>
+                <p>
+                    <input type="checkbox" id="i-3" name="interest" value="job">
+                    <label for="i-3">Допомога з працевлаштуванням</label>
+                </p>
+            </fieldset>
+
+            <p>
+                <label for="s-message">Побажання та коментарі</label>
+                <textarea id="s-message" name="message" rows="6" placeholder="Розкажіть про свої цілі та очікування…" required></textarea>
+            </p>
+
+            <button type="submit" class="btn">Надіслати</button>
+            <button type="reset" class="btn btn-outline">Очистити</button>
+        </form>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>&copy; 2026 CodeLab</p>
+</footer>
+</body>
+</html>

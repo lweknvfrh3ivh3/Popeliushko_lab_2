@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CodeLab — школа програмування: курси, новини, відгуки">
+    <title>CodeLab — школа програмування</title>
+
+    <!-- Шрифти Google Fonts одним посиланням -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Іконки Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Перейти до основного вмісту</a>
+
+<header class="site-header">
+    <a class="logo" href="index.html" aria-label="CodeLab — на головну">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Логотип CodeLab"><rect width="40" height="40" rx="8" fill="#4f46e5"/><path d="M15 12 7 20l8 8M25 12l8 8-8 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>CodeLab</span>
+    </a>
+
+    <nav aria-label="Основна навігація">
+        <ul class="nav-list">
+            <li><a href="#about">Про нас</a></li>
+            <li><a href="#courses">Курси</a></li>
+            <li><a href="#news">Новини</a></li>
+            <li><a href="#reviews">Відгуки</a></li>
+            <li><a href="pages/survey.html">Анкета</a></li>
+            <li><a href="#contacts">Контакти</a></li>
+        </ul>
+    </nav>
+
+    <form class="search" role="search" action="#" method="get">
+        <label for="site-search" class="visually-hidden">Пошук по сайту</label>
+        <input type="search" id="site-search" name="q" placeholder="Пошук курсів…">
+        <button type="submit" aria-label="Шукати"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </form>
+
+    <div class="auth-links">
+        <a class="btn btn-outline" href="pages/login.html">Увійти</a>
+        <a class="btn" href="pages/register.html">Реєстрація</a>
+    </div>
+</header>
+
+<main id="main">
+
+    <section class="hero" id="about" aria-labelledby="hero-title">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <h1 id="hero-title">Навчайся програмувати разом із CodeLab</h1>
+                <p>Практичні курси для початківців і тих, хто хоче змінити професію. Менторська підтримка та реальні проєкти &#10004;</p>
+                <a class="btn" href="#courses">Обрати курс &rarr;</a>
+            </div>
+            <img src="images/hero.jpg" alt="Вікно редактора коду на ноутбуці" width="1000" height="600">
+        </div>
+    </section>
+
+    <section id="courses" aria-labelledby="courses-title">
+        <h2 id="courses-title">Наші курси</h2>
+        <ul class="cards">
+            <li>
+                <article class="card">
+                    <img src="images/course-html.png" alt="Іконка HTML та CSS" width="640" height="360" loading="lazy">
+                    <h3>HTML &amp; CSS</h3>
+                    <p>Верстка адаптивних сайтів з нуля.</p>
+                    <a href="#">Докладніше</a>
+                </article>
+            </li>
+            <li>
+                <article class="card">
+                    <img src="images/course-js.png" alt="Іконка JavaScript" width="640" height="360" loading="lazy">
+                    <h3>JavaScript</h3>
+                    <p>Інтерактивність і робота з DOM.</p>
+                    <a href="#">Докладніше</a>
+                </article>
+            </li>
+            <li>
+                <article class="card">
+                    <img src="images/course-python.png" alt="Іконка Python" width="640" height="360" loading="lazy">
+                    <h3>Python</h3>
+                    <p>Основи програмування та аналіз даних.</p>
+                    <a href="#">Докладніше</a>
+                </article>
+            </li>
+            <li>
+                <article class="card">
+                    <img src="images/course-ux.png" alt="Іконка UI/UX дизайну" width="640" height="360" loading="lazy">
+                    <h3>UI/UX дизайн</h3>
+                    <p>Макети у Figma та дизайн-мислення.</p>
+                    <a href="#">Докладніше</a>
+                </article>
+            </li>
+        </ul>
+    </section>
+
+    <section id="news" aria-labelledby="news-title">
+        <h2 id="news-title">Новини та статті</h2>
+        <div class="news-list">
+            <article>
+                <img src="images/news-1.jpg" alt="Календар із виділеною датою набору" width="640" height="360" loading="lazy">
+                <h3>Новий набір на осінній потік</h3>
+                <p><time datetime="2026-09-01">1 вересня 2026</time></p>
+                <p>Відкрито реєстрацію на курси JavaScript та Python. Кількість місць обмежена.</p>
+                <a href="#">Читати далі</a>
+            </article>
+            <article>
+                <img src="images/news-2.jpg" alt="Список порад із позначками" width="640" height="360" loading="lazy">
+                <h3>5 порад для початківця у верстці</h3>
+                <p><time datetime="2026-10-12">12 жовтня 2026</time></p>
+                <p>Семантичні теги, доступність і організація файлів проєкту.</p>
+                <a href="#">Читати далі</a>
+            </article>
+            <article>
+                <img src="images/news-3.jpg" alt="Діаграма та силуети випускників" width="640" height="360" loading="lazy">
+                <h3>Наші випускники у IT-компаніях</h3>
+                <p><time datetime="2026-11-05">5 листопада 2026</time></p>
+                <p>Історії успіху студентів, які знайшли першу роботу після курсів.</p>
+                <a href="#">Читати далі</a>
+            </article>
+        </div>
+    </section>
+
+    <section id="reviews" aria-labelledby="reviews-title">
+        <h2 id="reviews-title">Відгуки студентів</h2>
+        <figure>
+            <blockquote>
+                <p>Завдяки курсу я створив власний сайт і знайшов стажування вже за два місяці.</p>
+            </blockquote>
+            <figcaption><img class="avatar" src="images/avatar-1.png" alt="" width="160" height="160"> Олена, випускниця курсу HTML &amp; CSS</figcaption>
+        </figure>
+        <figure>
+            <blockquote>
+                <p>Чудові ментори та цікаві практичні завдання. Рекомендую!</p>
+            </blockquote>
+            <figcaption><img class="avatar" src="images/avatar-2.png" alt="" width="160" height="160"> Андрій, випускник курсу Python</figcaption>
+        </figure>
+    </section>
+
+    <section id="contacts" aria-labelledby="contacts-title">
+        <h2 id="contacts-title">Зворотний зв’язок</h2>
+        <form action="#" method="post">
+            <p>
+                <label for="fb-name">Ім’я</label>
+                <input type="text" id="fb-name" name="name" placeholder="Ваше ім’я" required>
+            </p>
+            <p>
+                <label for="fb-email">Електронна пошта</label>
+                <input type="email" id="fb-email" name="email" placeholder="name@example.com" required>
+            </p>
+            <p>
+                <label for="fb-message">Повідомлення</label>
+                <textarea id="fb-message" name="message" rows="5" placeholder="Ваше запитання…" required></textarea>
+            </p>
+            <button type="submit" class="btn">Надіслати</button>
+            <button type="reset" class="btn btn-outline">Очистити</button>
+        </form>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <address>
+        <i class="fa-solid fa-location-dot"></i> м. Одеса, вул. Прикладна, 1<br>
+        <i class="fa-solid fa-phone"></i> <a href="tel:+380480000000">+38 (048) 000-00-00</a><br>
+        <i class="fa-solid fa-envelope"></i> <a href="mailto:info@codelab.example">info@codelab.example</a>
+    </address>
+    <p>&copy; 2026 CodeLab. Усі права захищено.</p>
+</footer>
+
+</body>
+</html>

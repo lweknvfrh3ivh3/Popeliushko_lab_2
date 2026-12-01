@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизація — CodeLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+<header class="site-header">
+    <a class="logo" href="../index.html">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Логотип CodeLab"><rect width="40" height="40" rx="8" fill="#4f46e5"/><path d="M15 12 7 20l8 8M25 12l8 8-8 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>CodeLab</span>
+    </a>
+    <nav aria-label="Основна навігація">
+        <ul class="nav-list">
+            <li><a href="../index.html">Головна</a></li>
+            <li><a href="survey.html">Анкета</a></li>
+            <li><a href="register.html">Реєстрація</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main">
+    <section class="form-section" aria-labelledby="login-title">
+        <h1 id="login-title">Авторизація</h1>
+        <form action="#" method="post">
+            <p>
+                <label for="login-email">Електронна пошта</label>
+                <input type="email" id="login-email" name="email" placeholder="name@example.com" autocomplete="email" required>
+            </p>
+            <p>
+                <label for="login-password">Пароль</label>
+                <input type="password" id="login-password" name="password" placeholder="Мінімум 8 символів"
+                       minlength="8" maxlength="32" autocomplete="current-password" aria-describedby="login-pass-hint" required>
+                <small id="login-pass-hint">Пароль має містити від 8 до 32 символів.</small>
+            </p>
+            <button type="submit" class="btn">Увійти</button>
+            <button type="reset" class="btn btn-outline">Очистити</button>
+        </form>
+        <p>Немає облікового запису? <a href="register.html">Зареєструватися</a></p>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>&copy; 2026 CodeLab</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,658 @@
+/* ==========================================================
+   base.css — змінні, скидання, типографіка, посилання, заголовки
+   ========================================================== */
+
+/* Кореневі змінні (:root + var()) — єдине місце зміни кольорів і шрифтів */
+:root {
+    /* Кольори */
+    --color-primary: #4f46e5;
+    --color-primary-dark: #3730a3;
+    --color-primary-light: #e0e7ff;
+    --color-accent: #f59e0b;
+    --color-text: #1f2937;
+    --color-text-muted: #6b7280;
+    --color-bg: #f9fafb;
+    --color-surface: #ffffff;
+    --color-border: #e5e7eb;
+    --color-error: #dc2626;
+    --color-success: #16a34a;
+
+    /* Шрифти */
+    --font-heading: "Montserrat", Arial, sans-serif;
+    --font-body: "Open Sans", Arial, sans-serif;
+
+    /* Розміри тексту (відносні одиниці) */
+    --fs-base: 1rem;
+    --fs-small: 0.875rem;
+    --fs-h1: clamp(1.75rem, 4vw + 0.5rem, 3rem);
+    --fs-h2: clamp(1.5rem, 2vw + 0.75rem, 2.25rem);
+    --fs-h3: 1.25rem;
+
+    /* Відступи, радіуси, тіні */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+    --space-xl: 4rem;
+    --radius: 0.625rem;
+    --shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 0.08);
+    --shadow-hover: 0 0.5rem 1.5rem rgb(79 70 229 / 0.25);
+    --transition: 0.25s ease;
+}
+
+/* Скидання та базові правила */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;          /* 1rem = 16px, поважає налаштування користувача */
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: clip;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    line-height: 1.6;
+    color: var(--color-text);        /* успадковується всіма нащадками */
+    background-color: var(--color-bg);
+}
+
+/* Заголовки: спільні властивості задаються групою, розміри — окремо */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: 1.25;
+    color: var(--color-primary-dark);
+    margin-block: 0 var(--space-md);
+}
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+/* Підкреслення під заголовками секцій — псевдоелемент */
+section > h2::after {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 0.25rem;
+    margin-top: var(--space-sm);
+    border-radius: 1rem;
+    background-color: var(--color-accent);
+}
+
+p {
+    margin-block: 0 var(--space-md);
+}
+
+/* Перший рядок/літера абзацу (псевдоелементи) */
+.hero p::first-line {
+    font-weight: 600;
+}
+
+/* Виділення тексту */
+::selection {
+    background-color: var(--color-primary);
+    color: #fff;
+}
+
+/* Посилання: порядок LVHA — :link, :visited, :hover, :focus, :active */
+a {
+    color: var(--color-primary);
+    text-underline-offset: 0.2em;
+    transition: color var(--transition);
+}
+a:link    { color: var(--color-primary); }
+a:visited { color: #6d28d9; }
+a:hover   { color: var(--color-primary-dark); text-decoration-thickness: 0.15em; }
+a:focus-visible {
+    outline: 0.1875rem solid var(--color-accent);
+    outline-offset: 0.2em;
+    border-radius: 0.125rem;
+}
+a:active  { color: var(--color-accent); }
+
+/* Зовнішні посилання — селектор за атрибутом + псевдоелемент */
+a[href^="http"]::after {
+    content: " \2197";    /* ↗ */
+    font-size: 0.8em;
+}
+
+/* Доступність: приховування лише візуально */
+.visually-hidden {
+    position: absolute;
+    width: 0.0625rem;
+    height: 0.0625rem;
+    margin: -0.0625rem;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: absolute;
+    left: -62.5rem;
+}
+.skip-link:focus {
+    left: var(--space-md);
+    top: var(--space-md);
+    z-index: 100;
+    padding: var(--space-sm) var(--space-md);
+    background-color: var(--color-surface);
+    border-radius: var(--radius);
+}
+
+/* Зображення за замовчуванням адаптивні */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Іконки Font Awesome успадковують колір тексту */
+.fa-solid {
+    color: var(--color-primary);
+    margin-inline-end: var(--space-xs);
+}
+
+small {
+    font-size: var(--fs-small);
+    color: var(--color-text-muted);
+}
+/* ==========================================================
+   layout.css — розміри блоків, фони секцій, сітки, адаптивність
+   ========================================================== */
+
+main {
+    width: min(100% - 2rem, 70rem);   /* макс. ширина 1120px, відступи 1rem */
+    margin-inline: auto;
+    padding-block: var(--space-lg);
+}
+
+section {
+    margin-block-end: var(--space-xl);
+}
+
+/* ---------- Шапка ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: 0.75rem 5%;
+    background-color: var(--color-surface);
+    border-bottom: 0.0625rem solid var(--color-border);
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font: 700 1.375rem var(--font-heading);
+    color: var(--color-primary-dark);
+    text-decoration: none;
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.auth-links {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+/* ---------- Hero: фон секції — градієнт + візерунок ---------- */
+.hero {
+    margin-inline: calc(50% - 50vw);   /* на всю ширину вікна */
+    padding: clamp(3rem, 8vw, 5.5rem) 5%;
+    text-align: left;
+    color: #fff;
+    background:
+        radial-gradient(circle at 20% 20%, rgb(255 255 255 / 0.15), transparent 40%),
+        linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+}
+.hero h1 { color: #fff; }
+.hero p {
+    max-width: 40rem;
+    margin-block-end: var(--space-lg);
+    font-size: 1.125rem;
+}
+
+/* Макет: текст ліворуч, зображення праворуч (hero.jpg 480x288 на десктопі) */
+.hero-inner {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: var(--space-lg);
+    align-items: center;
+    max-width: 70rem;
+    margin-inline: auto;
+}
+.hero-inner img {
+    width: 100%;
+    border-radius: 1.25rem;
+    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.3);
+}
+
+/* ---------- Сітка карток ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* ---------- Новини ---------- */
+.news-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: var(--space-lg);
+}
+
+/* ---------- Відгуки: фон секції ---------- */
+#reviews {
+    padding: var(--space-lg);
+    border-radius: var(--radius);
+    background-color: var(--color-primary-light);
+}
+
+/* ---------- Зворотний зв’язок ---------- */
+#contacts form {
+    max-width: 38rem;
+}
+
+/* ---------- Підвал ---------- */
+.site-footer {
+    padding: var(--space-lg) 5%;
+    text-align: center;
+    color: #e5e7eb;
+    background-color: #111827;
+}
+.site-footer a      { color: #c7d2fe; }
+.site-footer a:hover { color: #fff; }
+.site-footer address { font-style: normal; margin-block-end: var(--space-md); }
+.site-footer p      { margin: 0; font-size: var(--fs-small); }
+
+/* ---------- Адаптивність ---------- */
+/* Планшет */
+@media (max-width: 56.25em) {            /* 900px */
+    .site-header { justify-content: center; }
+    .hero { text-align: center; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero p { margin-inline: auto; }
+    .hero-inner img { max-width: 32.5rem; margin-inline: auto; }
+    .nav-list    { justify-content: center; }
+    .cards       { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Мобільний */
+@media (max-width: 37.5em) {             /* 600px */
+    .site-header { position: static; flex-direction: column; }
+    .nav-list    { flex-direction: column; align-items: center; }
+    .cards       { grid-template-columns: 1fr; }
+    #reviews     { padding: var(--space-md); }
+}
+/* ==========================================================
+   components.css — кнопки, пошук, картки, новини, відгуки
+   ========================================================== */
+
+/* ---------- Навігація ---------- */
+.nav-list a {
+    position: relative;
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+/* Анімоване підкреслення (псевдоелемент) */
+.nav-list a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.25rem;
+    width: 100%;
+    height: 0.125rem;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition);
+}
+.nav-list a:hover::after,
+.nav-list a:focus-visible::after { transform: scaleX(1); }
+.nav-list a:visited { color: var(--color-text); }
+.nav-list a:hover   { color: var(--color-primary); }
+
+/* ---------- Кнопки ---------- */
+.btn {
+    display: inline-block;
+    padding: 0.625em 1.25em;
+    font: 600 var(--fs-base) var(--font-body);
+    color: #fff;
+    text-decoration: none;
+    background-color: var(--color-primary);
+    border: 0.125rem solid var(--color-primary);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.btn:link, .btn:visited { color: #fff; }
+.btn:hover {
+    background-color: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-0.125rem);
+}
+.btn:active          { transform: translateY(0); }
+.btn:focus-visible   { outline: 0.1875rem solid var(--color-accent); outline-offset: 0.2rem; }
+.btn:disabled        { opacity: 0.5; cursor: not-allowed; }
+
+.btn-outline,
+.btn-outline:link,
+.btn-outline:visited {
+    color: var(--color-primary);
+    background-color: transparent;
+}
+.btn-outline:hover { color: #fff; }
+
+/* Кнопка в hero — акцентна */
+.hero .btn,
+.hero .btn:link,
+.hero .btn:visited {
+    color: var(--color-text);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+/* ---------- Пошук ---------- */
+.search {
+    display: flex;
+    overflow: hidden;
+    border: 0.0625rem solid var(--color-border);
+    border-radius: 6.25rem;
+    background-color: var(--color-bg);
+    transition: box-shadow var(--transition);
+}
+.search:focus-within {                    /* псевдоклас: фокус всередині форми */
+    box-shadow: 0 0 0 0.1875rem var(--color-primary-light);
+    border-color: var(--color-primary);
+}
+form.search input:not([type="radio"]):not([type="checkbox"]) {
+    width: 9rem;
+    box-shadow: none;
+    padding: 0.5rem 1rem;
+    font: inherit;
+    background: transparent;
+    border: 0;
+    outline: 0;
+}
+.search button {
+    padding: 0 1rem;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.search button .fa-solid { margin: 0; }
+
+/* ---------- Картки курсів ---------- */
+.card {
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+.card:hover {
+    transform: translateY(-0.375rem);
+    box-shadow: var(--shadow-hover);
+}
+.card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.card:hover img { transform: scale(1.06); }
+.card { position: relative; }
+.card h3,
+.card p { margin-inline: var(--space-md); }
+.card h3 { margin-block-start: var(--space-md); }
+.card p  { color: var(--color-text-muted); }
+.card a {
+    display: inline-block;
+    margin: 0 var(--space-md) var(--space-md);
+    font-weight: 600;
+    text-decoration: none;
+}
+.card a::after { content: " \2192"; }        /* → */
+
+/* Бейдж «Хіт» на першій картці (псевдоклас :first-child + ::before) */
+.cards li:first-child .card::before {
+    content: "Хіт";
+    position: absolute;
+    top: var(--space-sm);
+    left: var(--space-sm);
+    z-index: 1;
+    padding: 0.2em 0.7em;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    color: var(--color-text);
+    background-color: var(--color-accent);
+    border-radius: 6.25rem;
+}
+
+/* ---------- Новини ---------- */
+.news-list article {
+    padding: var(--space-md) var(--space-md) var(--space-md) 1.5rem;
+    background-color: var(--color-surface);
+    border-left: 0.3125rem solid var(--color-primary);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+/* Чергування кольору смужки (:nth-child) */
+.news-list article:nth-child(even) { border-left-color: var(--color-accent); }
+.news-list article:last-child      { border-left-color: var(--color-success); }
+
+.news-list time {
+    font-size: var(--fs-small);
+    color: var(--color-text-muted);
+}
+/* Перша літера новини (псевдоелемент) */
+.news-list article > p:last-of-type::first-letter {
+    font-weight: 700;
+    color: var(--color-primary);
+}
+.news-list article > a { font-weight: 600; }
+
+/* ---------- Відгуки ---------- */
+#reviews figure {
+    position: relative;
+    margin: 0 0 var(--space-md);
+    padding: var(--space-md) var(--space-lg) var(--space-md) 3.5rem;
+    background-color: var(--color-surface);
+    border-radius: var(--radius);
+}
+#reviews figure:last-of-type { margin-block-end: 0; }
+#reviews figure::before {
+    content: "\201C";                 /* “ */
+    position: absolute;
+    left: var(--space-md);
+    top: 0;
+    font: 700 4rem/1 var(--font-heading);
+    color: var(--color-accent);
+}
+#reviews blockquote {
+    margin: 0 0 var(--space-sm);
+    font-style: italic;
+}
+#reviews blockquote p { margin: 0; }
+#reviews figcaption {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+/* ---------- Підвал: іконки ---------- */
+.site-footer .fa-solid { color: var(--color-accent); }
+/* ==========================================================
+   forms.css — оформлення форм (авторизація, реєстрація, анкета, зворотний зв’язок)
+   ========================================================== */
+
+.form-section,
+#contacts form {
+    padding: var(--space-lg);
+    background-color: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.form-section {
+    max-width: 36rem;
+    margin-inline: auto;
+}
+.form-section h1 { text-align: center; }
+
+form label {
+    display: block;
+    margin-block-end: var(--space-xs);
+    font-weight: 600;
+}
+
+/* Зірочка біля обов’язкових полів: p містить поле з required (:has) */
+p:has(> input:required) > label::after,
+p:has(> textarea:required) > label::after {
+    content: " *";
+    color: var(--color-error);
+}
+
+/* Поля вводу */
+form input:not([type="radio"]):not([type="checkbox"]),
+form select,
+form textarea {
+    width: 100%;
+    padding: 0.625em 0.875em;
+    font: inherit;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+form textarea { resize: vertical; min-height: 7rem; }
+
+::placeholder {
+    color: #9ca3af;
+    opacity: 1;
+}
+
+form input:hover,
+form select:hover,
+form textarea:hover { border-color: var(--color-primary); }
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: 0;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.1875rem var(--color-primary-light);
+}
+
+/* Валідація: стилі лише після введення тексту (не показуємо помилку на порожньому полі) */
+form input:not(:placeholder-shown):valid   { border-color: var(--color-success); }
+form input:not(:placeholder-shown):invalid { border-color: var(--color-error); }
+
+form input:disabled,
+form select:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Підказка під полем */
+form small {
+    display: block;
+    margin-block-start: var(--space-xs);
+}
+
+/* Групи полів */
+fieldset {
+    margin: 0 0 var(--space-md);
+    padding: var(--space-md);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius);
+}
+legend {
+    padding-inline: var(--space-sm);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-primary-dark);
+}
+
+/* Перемикачі та прапорці */
+input[type="radio"],
+input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-inline-end: var(--space-xs);
+    vertical-align: middle;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+form input[type="radio"] + label,
+form input[type="checkbox"] + label {
+    display: inline;
+    margin-inline-end: var(--space-md);
+    font-weight: 400;
+    cursor: pointer;
+}
+/* Вибраний варіант виділяється (:checked + сусідній селектор) */
+input:checked + label {
+    font-weight: 600;
+    color: var(--color-primary-dark);
+}
+input[type="radio"]:focus-visible,
+input[type="checkbox"]:focus-visible {
+    outline: 0.1875rem solid var(--color-accent);
+    outline-offset: 0.15rem;
+}
+
+/* Кнопки у формах */
+form .btn { margin-block-start: var(--space-sm); margin-inline-end: var(--space-sm); }
+
+/* Мобільні: кнопки на всю ширину */
+@media (max-width: 37.5em) {
+    .form-section,
+    #contacts form { padding: var(--space-md); }
+    form .btn { width: 100%; margin-inline-end: 0; }
+}
+
+
+/* ---------- Зображення з макета: логотип, новини, аватари ---------- */
+.logo-icon { flex-shrink: 0; }
+
+.news-list article img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin-block-end: var(--space-md);
+    border-radius: 0.5rem;
+}
+
+.avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-inline-end: var(--space-sm);
+    vertical-align: middle;
+    border-radius: 50%;
+}
